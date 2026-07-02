@@ -1,0 +1,45 @@
+OPTIONS GREEKS & INTEREST RATE RISK - SUMMARY REPORT
+=======================================================
+Market: Spot=100.0, Rate=6.50%, Vol=22.0%
+
+OPTIONS BOOK — PORTFOLIO GREEKS
+  price: 3,432.28
+  delta: 426.21
+  gamma: -5.63
+  vega: 165.29
+  theta: -3.24
+  rho: 432.66
+
+BOND PORTFOLIO — RISK METRICS
+  total_market_value: 1,004,487.40
+  portfolio_dv01: 357.86
+  portfolio_modified_duration_yrs: 3.56
+
+BOND PORTFOLIO — PARALLEL RATE SHOCK P&L
+ shock_bp  portfolio_value       pnl  pnl_pct
+     -100       1041357.55  36870.15    3.671
+      -50       1022647.75  18160.34    1.808
+      -25       1013500.26   9012.86    0.897
+       25        995606.52  -8880.88   -0.884
+       50        986855.03 -17632.37   -1.755
+      100        969730.14 -34757.27   -3.460
+
+COMBINED SCENARIO GRID (Total P&L, spot % x rate bp)
+rate_shock_bp       -100      -50       0         50        100
+spot_shock_pct                                                 
+-15             28402.20   9890.03 -8072.51 -25506.88 -42433.53
+-10             31601.39  13086.92 -4877.47 -22313.20 -39240.74
+-5              34224.38  15714.71 -2244.36 -19674.29 -36595.55
+ 0              36440.59  17944.79     0.00 -17415.26 -34321.49
+ 5              38496.96  20023.11  2100.45 -15292.49 -32176.24
+ 10             40615.91  22168.72  4272.68 -13093.70 -29950.97
+ 15             42933.51  24513.81  6645.02 -10694.39 -27524.94
+
+NOTES
+- Options book and bond portfolio are illustrative sample positions.
+- Bond pricing assumes a flat yield curve per bond and even coupon periods;
+  no day-count convention or credit spread modeling is applied.
+- DV01 is computed by bump-and-reprice (+/-1bp), the standard transparent
+  approach, rather than a purely analytical approximation.
+- Vega and Rho are converted to 'per 1 vol point' and 'per 1% rate move'
+  conventions; Theta is converted to 'per day' from the raw per-year figure.
