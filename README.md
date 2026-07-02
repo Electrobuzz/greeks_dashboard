@@ -60,25 +60,4 @@ Edit the `option_book` and `bond_portfolio` lists at the top of `main.py` or
 `streamlit_app.py` to model a different book. Each `OptionPosition` and `Bond`
 is a plain dataclass, so adding positions is just appending to the list.
 
-## Known simplifications (be ready to discuss in an interview)
 
-- **Black-Scholes assumes constant volatility and a lognormal underlying.**
-  Real markets show volatility skew/smile — a production Greeks engine would
-  use a vol surface (different vol per strike/expiry) rather than one flat vol.
-- **Bond pricing assumes a flat yield curve per bond**, not a full term
-  structure, and ignores day-count conventions and credit spread.
-- **DV01 here is bump-and-reprice**, which is robust but computationally
-  heavier than an analytical approximation; that trade-off is intentional —
-  it stays correct even for irregular cashflows where the analytical shortcut breaks down.
-- **The options and bonds are independent books** in this model — no attempt
-  is made to capture cross-asset correlation in the combined heatmap beyond
-  applying both shocks simultaneously.
-
-## Extending this further
-
-- Replace the flat vol/flat yield curve with a real vol surface / yield curve (bootstrap from market quotes)
-- Add Vanna, Volga, and Charm for a more complete options risk picture
-- Add convexity alongside duration for the bond portfolio (duration alone
-  under-hedges for large rate moves)
-- Add a P&L attribution view: how much of today's P&L came from delta vs. gamma vs. theta vs. vega
-- Persist the book to a small database and add position entry/editing in the Streamlit UI
